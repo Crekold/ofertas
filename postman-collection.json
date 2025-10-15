@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Microservicio Ofertas API",
+    "description": "Colección de pruebas para el microservicio de ofertas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Categorías",
+      "item": [
+        {
+          "name": "Crear Categoría",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"detalle\": \"Electrónica\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/categorias",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["categorias"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Todas las Categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/categorias",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["categorias"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Categoría por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/categorias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["categorias", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Categoría",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"detalle\": \"Electrónica y Tecnología\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/categorias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["categorias", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Categoría",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/categorias/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["categorias", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ofertas",
+      "item": [
+        {
+          "name": "Crear Oferta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proveedorId\": 1,\n  \"titulo\": \"Laptop HP i5 8GB RAM\",\n  \"idCategoria\": 1,\n  \"descripcion\": \"Laptop HP con procesador Intel i5, 8GB de RAM y 256GB SSD\",\n  \"precioBase\": 899.99,\n  \"estado\": \"publicado\",\n  \"activo\": true,\n  \"urlsMedia\": [\n    \"https://example.com/laptop-hp-1.jpg\",\n    \"https://example.com/laptop-hp-2.jpg\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/ofertas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Todas las Ofertas Activas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/ofertas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Ofertas por Categoría",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/ofertas/categoria/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "categoria", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Oferta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Laptop HP i5 8GB RAM - OFERTA ESPECIAL\",\n  \"precioBase\": 799.99,\n  \"descripcion\": \"Laptop HP con procesador Intel i5, 8GB de RAM y 256GB SSD - Precio rebajado\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/ofertas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Oferta (Borrado Lógico)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/ofertas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Descuentos",
+      "item": [
+        {
+          "name": "Añadir Descuento a Oferta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Black Friday 2025\",\n  \"tipoDescuento\": \"porcentaje\",\n  \"fechaInicio\": \"2025-11-25T00:00:00\",\n  \"fechaFin\": \"2025-11-30T23:59:59\",\n  \"valor\": 20.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/ofertas/1/descuentos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "1", "descuentos"]
+            }
+          }
+        },
+        {
+          "name": "Añadir Descuento por Monto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Descuento Navidad\",\n  \"tipoDescuento\": \"monto\",\n  \"fechaInicio\": \"2025-12-20T00:00:00\",\n  \"fechaFin\": \"2025-12-26T23:59:59\",\n  \"valor\": 50.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/ofertas/1/descuentos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "1", "descuentos"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Descuento de Oferta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/ofertas/1/descuentos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["ofertas", "1", "descuentos", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
